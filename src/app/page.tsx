@@ -1,8 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import DemoModal from "@/components/DemoModal";
 
 export default function Home() {
+  const [showDemo, setShowDemo] = useState(false);
+
   return (
     <div className="flex flex-col items-center justify-center pt-20 pb-20 space-y-24">
+      <DemoModal isOpen={showDemo} onClose={() => setShowDemo(false)} />
       {/* Hero Section */}
       <div className="flex flex-col items-center text-center space-y-8 max-w-3xl mx-auto px-6">
         <h1 className="text-6xl md:text-8xl font-bold tracking-tighter">
@@ -18,7 +25,10 @@ export default function Home() {
           <Link href="/groups/create" className="btn-primary text-lg px-10 py-4 min-w-[200px] text-center">
             Start a Group
           </Link>
-          <button className="text-slate-400 hover:text-white font-medium transition-colors px-6 py-2">
+          <button
+            onClick={() => setShowDemo(true)}
+            className="text-slate-400 hover:text-white font-medium transition-colors px-6 py-2"
+          >
             View Demo &rarr;
           </button>
         </div>
