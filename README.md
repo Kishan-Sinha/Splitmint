@@ -35,4 +35,4 @@ To run this project locally:
     npm run dev
     ```
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+To acess the globally hosted website, click here https://splitmint-brown.vercel.app/
